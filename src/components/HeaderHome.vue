@@ -9,6 +9,15 @@ import { projectId } from "../composables/useRouteObserver";
 
 const handleLinkClick = (link: string) => {
   if (!lenis.value) return;
+  // the projects wall fills up while scrolling through it, so land where every card is already pinned
+  if (link === "#projects") {
+    const el = document.querySelector<HTMLElement>(link);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      lenis.value.scrollTo(top + (el.offsetHeight - window.innerHeight) * 0.94);
+      return;
+    }
+  }
   lenis.value.scrollTo(link);
 };
 

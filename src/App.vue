@@ -55,6 +55,24 @@ const { isTouch } = useAgent();
 </template>
 
 <style lang="scss">
+// polaroid copy that flies from the wall to the project cover (see photo-zoom.ts)
+.photo-zoom {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5efe6;
+  will-change: left, top, width, height;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 .home-wrapper-projectIsReady {
   visibility: hidden;
   position: fixed;

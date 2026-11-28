@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { photoZoom } from "../../../animations/transitions/photo-zoom";
 import { ref, watch, onMounted, onUnmounted, nextTick } from "vue";
 import { previews } from "../../../content/projects/previews";
 import { locale } from "../../../i18n/store";
@@ -65,6 +66,13 @@ onUnmounted(() => {
   wall?.destroy();
   wall = null;
 });
+
+// the photo lifts off the wall and becomes the project's cover
+const openProject = (event: MouseEvent, src: string) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const photo = (event.currentTarget as HTMLElement | null)?.querySelector<HTMLElement>(".polaroid-image");
+  if (photo) photoZoom.start(photo, src);
+};
 </script>
 
 <template>
@@ -98,6 +106,7 @@ onUnmounted(() => {
             data-sound="click"
             data-hoversound="hover"
             draggable="false"
+            @click="openProject($event, preview.thumbnail)"
           >
             <!-- behind the photo (z-index -1), slides out on hover -->
             <span class="polaroid-tab">{{ t("view-project") }} <span class="polaroid-tab-arrow">→</span></span>
