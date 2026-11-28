@@ -22,6 +22,8 @@ const loadPreviews = async () => {
   loadedPreviews.value = module.default;
 };
 
+const cover = computed(() => loadedPreviews.value?.find((p) => p.slug === projectId)?.thumbnail);
+
 const nextProject = computed(() => {
   const previews = loadedPreviews.value;
   if (!previews) return null;
@@ -41,7 +43,7 @@ onMounted(loadPreviews);
 
 <template>
   <Layout class="project-content">
-    <ProjectHero :content="content" :projectId="projectId" />
+    <ProjectHero :content="content" :projectId="projectId" :cover="cover" />
     <div class="project-content-components">
       <div
         v-for="(component, index) in content.components"
